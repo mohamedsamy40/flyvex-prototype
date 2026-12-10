@@ -1,6 +1,7 @@
 /* FlyVex Logistics — site interactions (no dependencies) */
 (function () {
   'use strict';
+  var AR = document.documentElement.lang === 'ar';
   var doc = document.documentElement;
   doc.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -193,9 +194,9 @@
     function check(el) {
       var f2 = el.closest('.field'); if (!f2) return true;
       var v = (el.value || '').trim(), msg = '';
-      if (el.required && !v) msg = 'This field is required.';
-      else if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Enter a valid email address.';
-      else if (el.type === 'tel' && v && v.replace(/\D/g, '').length < 7) msg = 'Enter a valid phone number.';
+      if (el.required && !v) msg = AR ? 'هذا الحقل مطلوب.' : 'This field is required.';
+      else if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = AR ? 'أدخل بريدًا إلكترونيًا صحيحًا.' : 'Enter a valid email address.';
+      else if (el.type === 'tel' && v && v.replace(/\D/g, '').length < 7) msg = AR ? 'أدخل رقم هاتف صحيحًا.' : 'Enter a valid phone number.';
       f2.classList.toggle('is-bad', !!msg); var er = f2.querySelector('.err'); if (er) er.textContent = msg;
       el.setAttribute('aria-invalid', msg ? 'true' : 'false');
       return !msg;
@@ -207,7 +208,7 @@
       f.querySelectorAll('input,select,textarea').forEach(function (el) { if (!check(el)) { ok = false; if (!first) first = el; } });
       if (!ok) { first.focus(); return; }
       var pane = f.closest('.tabs__p') || card;
-      pane.querySelector('[data-name]').textContent = (f.querySelector('[name="name"]').value || 'there').split(' ')[0];
+      pane.querySelector('[data-name]').textContent = (f.querySelector('[name="name"]').value || (AR ? 'عزيزنا العميل' : 'there')).split(' ')[0];
       pane.classList.add('is-done'); card.classList.add('is-done'); try { card.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } catch (x) {}
     });
     var again = (f.closest('.tabs__p') || card).querySelector('[data-again]');
