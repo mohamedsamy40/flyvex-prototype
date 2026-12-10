@@ -1305,3 +1305,12 @@ section.sc.section.sc--base:not(.rp-hero) .sc__badge { background: #f4f8ff; bord
 section.sc.section.sc--base:not(.rp-hero) .sc-next a { background: #f4f8ff; color: var(--navy-900, #061c42); border: 1px solid #d5e3f7; box-shadow: 0 10px 24px -20px rgba(11, 48, 112, .4); }
 section.sc.section.sc--base:not(.rp-hero) .sc-next a:hover { border-color: var(--blue, #1660e0); background: #fff; }
 section.sc.section.sc--base:not(.rp-hero) .sc-next svg { color: var(--blue, #1660e0); }
+
+/* Section-head description: sit level with the heading, stronger weight and contrast */
+.section-head--split { align-items: end; }
+.section-head--split > p, .section-head--split > .lead, .section-head--compact > .lead { color: #33445f; font-weight: 500; font-size: clamp(1rem, 1.05vw + .5rem, 1.15rem); line-height: 1.7; margin: 0; padding-bottom: 6px; }
+.section--ice .section-head--split > p, .section--ice .section-head--split > .lead { color: #2b3c58; }
+.section--dark .section-head--split > p, .section--dark .section-head--split > .lead, .section--navy .section-head--split > p, .section--navy .section-head--split > .lead { color: #dbe6f7; }
+section.sc .sc__head > p.lead { color: #d3e0f4; font-weight: 500; }
+section.sc.sc--band .sc__head > p.lead, section.sc.section:not(.rp-hero):nth-of-type(even) .sc__head > p.lead { color: #2b3c58; font-weight: 500; }
+@media (max-width: 900px) { .section-head--split { align-items: start; } .section-head--split > p, .section-head--split > .lead { padding-bottom: 0; } }
