@@ -114,6 +114,7 @@
 [dir="rtl"] section.sc.sc--band .why-x__list li { padding-left: 0; padding-right: 0; }
 }
 [dir="rtl"] section.sc.section.sc--band:not(.rp-hero) .why-x__list li { padding: 14px 0 14px 20px; }
+[dir="rtl"] section.sc.section.sc--band:not(.rp-hero) .why-x__list li { padding: 8px 0 8px 12px; }
 
 /* ===== Arabic typography & RTL specifics ===== */
 html[lang="ar"] { --font-body: "Cairo", "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", "DejaVu Sans", Arial, sans-serif; --font-display: "Cairo", "Segoe UI", Tahoma, "Noto Sans Arabic", "DejaVu Sans", Arial, sans-serif; }

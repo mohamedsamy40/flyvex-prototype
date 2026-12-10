@@ -1371,3 +1371,27 @@ section.sc.section.sc--band:not(.rp-hero) .why-x__list li { background: transpar
 .why-x__emb .shield { animation: wxFloat 6s ease-in-out infinite; }
 @keyframes wxFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .why-x__emb .shield { animation: none; } }
+
+/* compact Why FlyVex */
+.why-x { gap: clamp(22px, 3vw, 40px); align-items: center; }
+section.sc.section.sc--band:not(.rp-hero) .why-x__panel { padding: clamp(22px, 2.4vw, 32px); border-radius: 18px; }
+.why-x__emb { width: clamp(96px, 9vw, 124px); margin: 2px 0 6px; }
+section.sc.section.sc--band:not(.rp-hero) .why-x__panel p { margin: 10px 0 20px; line-height: 1.65; font-size: .98rem; }
+section.sc.section.sc--band:not(.rp-hero) .why-x__panel h2 { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.3rem); }
+.why-x__panel .btn { margin-top: 0; }
+section.sc.section.sc--band:not(.rp-hero) .why-x__list li { grid-template-columns: 46px 1fr auto; gap: 14px; padding: 8px 12px 8px 0; }
+.why-x__ico { width: 46px; height: 46px; border-radius: 13px; }
+.why-x__ico svg { width: 21px; height: 21px; }
+.why-x__t { font-size: 1rem; }
+.why-x__ok { width: 26px; height: 26px; }
+.why-x__list::before { inset-inline-start: 22px; inset-block: 10px; }
+.why-x__list li::after { inset-inline-start: 60px; }
+@media (max-width: 900px) { .why-x__emb { display: none; } section.sc.section.sc--band:not(.rp-hero) .why-x__panel p { margin-bottom: 16px; } }
+@media (max-width: 520px) {
+  section.sc.section.sc--band:not(.rp-hero) .why-x__panel { padding: 20px; }
+  section.sc.section.sc--band:not(.rp-hero) .why-x__list li { grid-template-columns: 38px 1fr auto; gap: 11px; padding: 7px 0; }
+  .why-x__ico { width: 38px; height: 38px; border-radius: 11px; } .why-x__ico svg { width: 18px; height: 18px; }
+  .why-x__t { font-size: .94rem; line-height: 1.4; } .why-x__ok { width: 22px; height: 22px; } .why-x__ok svg { width: 13px; height: 13px; }
+  .why-x__list::before { inset-inline-start: 18px; } .why-x__list li::after { inset-inline-start: 49px; }
+  section.sc.section.sc--band:not(.rp-hero) .why-x__panel .btn { width: 100%; justify-content: center; }
+}
