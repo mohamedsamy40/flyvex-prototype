@@ -1449,3 +1449,24 @@ section.sc.section.sc--band:not(.rp-hero) .sc__head > p.lead { color: #2b3c58; f
 .header { background: linear-gradient(180deg, var(--navy-950) 0, var(--navy-950) 46px, transparent 46px) !important; }
 @media (max-width: 1080px) { .header { background: linear-gradient(180deg, var(--navy-950) 0, var(--navy-950) 44px, transparent 44px) !important; } }
 .header.is-scrolled { background: transparent !important; }
+
+/* ==========================================================================
+   Header v3: dark glass bar
+   ========================================================================== */
+.header__inner::before { background: linear-gradient(180deg, rgba(14, 42, 92, .72), rgba(7, 26, 62, .62)); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); border: 1px solid rgba(160, 200, 255, .22); box-shadow: 0 18px 44px -18px rgba(2, 10, 28, .7), inset 0 1px 0 rgba(255, 255, 255, .16); }
+.header.is-scrolled .header__inner::before { background: linear-gradient(180deg, rgba(10, 34, 78, .86), rgba(6, 22, 54, .8)); box-shadow: 0 22px 50px -18px rgba(2, 10, 28, .85), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.brand img, .header.is-scrolled .brand img { filter: brightness(0) invert(1); }
+.nav__link { color: #e6eefb; }
+.nav__link:hover, .nav__item.is-open > .nav__link { background: rgba(255, 255, 255, .1); color: #fff; }
+.nav__link[aria-current="page"] { color: #fff; background: rgba(111, 178, 255, .2); box-shadow: inset 0 0 0 1px rgba(111, 178, 255, .35); }
+.nav__link .chev { opacity: .8; }
+.header__phone, .lang-switch:not(.btn) { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); color: #fff; }
+.header__phone:hover, .lang-switch:not(.btn):hover { background: #fff; border-color: #fff; color: var(--blue); }
+.burger { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); }
+.burger span, .burger span::before, .burger span::after { background: #fff; }
+.nav-open .burger span { background: transparent; }
+@media (max-width: 1080px) {
+  .nav__link { color: var(--ink); } .nav__link:hover, .nav__item.is-open > .nav__link { color: var(--blue); } .nav__link[aria-current="page"] { color: var(--blue); }
+  .nav .lang-switch--m { color: var(--navy); }
+}
+.header.is-scrolled { background: transparent !important; }
