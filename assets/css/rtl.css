@@ -106,6 +106,7 @@
 }
 [dir="rtl"] .sc::before { background: radial-gradient(ellipse 55% 60% at 12% 8%, rgba(43, 140, 255, .22), transparent 70%), radial-gradient(ellipse 40% 50% at 100% 100%, rgba(22, 96, 224, .16), transparent 70%); }
 [dir="rtl"] .rp-hero { background: radial-gradient(900px 520px at 22% 45%, rgba(22, 96, 224, .35), transparent 65%), radial-gradient(600px 360px at 92% 0%, rgba(43, 140, 255, .14), transparent 70%), linear-gradient(225deg, #061c42 0%, #0a2a5e 58%, #0b3a85 130%); }
+[dir="rtl"] .cta::before { background: linear-gradient(260deg, rgba(4, 18, 44, .94) 0%, rgba(7, 32, 78, .74) 40%, rgba(10, 48, 112, .26) 72%, rgba(14, 70, 170, .10) 100%); }
 
 /* ===== Arabic typography & RTL specifics ===== */
 html[lang="ar"] { --font-body: "Cairo", "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", "DejaVu Sans", Arial, sans-serif; --font-display: "Cairo", "Segoe UI", Tahoma, "Noto Sans Arabic", "DejaVu Sans", Arial, sans-serif; }

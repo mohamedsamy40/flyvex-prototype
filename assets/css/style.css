@@ -1314,3 +1314,10 @@ section.sc.section.sc--base:not(.rp-hero) .sc-next svg { color: var(--blue, #166
 section.sc .sc__head > p.lead { color: #d3e0f4; font-weight: 500; }
 section.sc.sc--band .sc__head > p.lead, section.sc.section:not(.rp-hero):nth-of-type(even) .sc__head > p.lead { color: #2b3c58; font-weight: 500; }
 @media (max-width: 900px) { .section-head--split { align-items: start; } .section-head--split > p, .section-head--split > .lead { padding-bottom: 0; } }
+
+/* CTA: let the background (trucks, containers) read on the contact-card side */
+.cta__bg img { filter: brightness(1.14) contrast(1.1) saturate(1.12); }
+.cta::before { background: linear-gradient(100deg, rgba(4, 18, 44, .94) 0%, rgba(7, 32, 78, .74) 40%, rgba(10, 48, 112, .26) 72%, rgba(14, 70, 170, .10) 100%); }
+.cta__contact { background: rgba(4, 18, 44, .52); border-color: rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.cta__contact:hover { background: rgba(4, 18, 44, .7); }
+@media (max-width: 900px) { .cta::before { background: linear-gradient(180deg, rgba(4, 18, 44, .9) 0%, rgba(7, 32, 78, .62) 100%); } }
