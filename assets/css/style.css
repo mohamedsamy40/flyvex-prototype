@@ -1534,3 +1534,12 @@ section.sc .ways .way__act a.is-wa { color: #0c8a49; border-color: #bfe8d1; back
 section.sc .ways .way__act a.is-wa:hover { background: #1aa659; border-color: #1aa659; color: #fff; }
 .ways-sec .sc__head { margin-bottom: 0; }
 @media (max-width: 900px) { .ways { grid-template-columns: minmax(0, 1fr); gap: 16px; } section.sc .ways .way { padding: 26px 22px 22px; } }
+
+/* ===== Service cards: turn white on hover ===== */
+section.sc .sc-card { transition: background .3s, box-shadow .3s; }
+section.sc .sc-card h3, section.sc .sc-card p, section.sc .sc-card__tag, section.sc .sc-card__req, section.sc .sc-card__ico { transition: color .3s, background .3s; }
+section.sc .sc-card:hover { background: #fff !important; box-shadow: 0 24px 50px -24px rgba(0, 10, 40, .6); z-index: 1; }
+section.sc .sc-card:hover h3 { color: #061c42; }
+section.sc .sc-card:hover p { color: #51617a; }
+section.sc .sc-card:hover .sc-card__tag, section.sc .sc-card:hover .sc-card__req { color: #1660e0; }
+section.sc .sc-card:hover .sc-card__ico { background: #e6efff; color: #1660e0; }
