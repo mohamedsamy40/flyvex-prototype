@@ -118,6 +118,9 @@
 @media (max-width: 480px) {
 [dir="rtl"] .fab-wa { left: 14px; right: auto; }
 }
+[dir="rtl"] section.sc .ways .way::before { right: 0; left: 0; background: linear-gradient(270deg, #1660e0, #5aa2ff); transform-origin: right; }
+[dir="rtl"] section.sc .ways .way::after { left: 26px; right: auto; }
+[dir="rtl"] section.sc .ways .way__ico { background: linear-gradient(215deg, #e3edff, #f4f8ff); }
 
 /* ===== Arabic typography & RTL specifics ===== */
 html[lang="ar"] { --font-body: "Cairo", "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", "DejaVu Sans", Arial, sans-serif; --font-display: "Cairo", "Segoe UI", Tahoma, "Noto Sans Arabic", "DejaVu Sans", Arial, sans-serif; }

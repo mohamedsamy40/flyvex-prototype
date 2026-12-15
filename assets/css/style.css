@@ -1512,3 +1512,25 @@ section.sc.sc--band .btn--line:hover, section.sc.section:not(.rp-hero):nth-of-ty
 .crumbs { flex-wrap: wrap; }
 @media (max-width: 900px) { .editorial { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1080px) { .brand img, .header.is-scrolled .brand img { height: 40px; } }
+
+/* ===== Three ways to get it fixed: light cards ===== */
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 30px; counter-reset: way; }
+section.sc .ways .way { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 32px 28px 26px; background: #fff; color: #061c42; border: 1px solid #dbe5f4; border-radius: 20px; overflow: hidden; counter-increment: way;
+  box-shadow: 0 18px 40px -30px rgba(11, 48, 112, .35); transition: transform .35s var(--ease, ease), box-shadow .35s var(--ease, ease), border-color .35s; }
+section.sc .ways .way::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #1660e0, #5aa2ff); transform: scaleX(.22); transform-origin: left; transition: transform .5s var(--ease, ease); }
+section.sc .ways .way::after { content: "0" counter(way); position: absolute; top: 20px; right: 26px; font-weight: 800; font-size: 2.6rem; line-height: 1; letter-spacing: -.04em; color: #e9f1fd; pointer-events: none; }
+section.sc .ways .way:hover { transform: translateY(-6px); border-color: #b9cff1; box-shadow: 0 30px 52px -28px rgba(11, 48, 112, .45); }
+section.sc .ways .way:hover::before { transform: scaleX(1); }
+section.sc .ways .way__ico { width: 58px; height: 58px; border-radius: 17px; display: grid; place-items: center; color: #1660e0; background: linear-gradient(145deg, #e3edff, #f4f8ff); border: 1px solid #d3e2fb; }
+section.sc .ways .way__ico svg { width: 27px; height: 27px; }
+section.sc .ways .way h3 { margin-top: 8px; font-size: 1.22rem; color: #061c42; letter-spacing: -.015em; }
+section.sc .ways .way p { color: #51617a; font-size: .97rem; line-height: 1.65; }
+section.sc .ways .way__act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 18px; }
+section.sc .ways .way__act a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 17px; border-radius: 999px; border: 1px solid #cfdef6; background: #f5f9ff; color: #1660e0; font-weight: 700; font-size: .87rem; transition: background .25s, color .25s, border-color .25s, transform .25s; }
+section.sc .ways .way__act a svg { width: 14px; height: 14px; transition: transform .25s; }
+section.sc .ways .way__act a:hover { background: #1660e0; border-color: #1660e0; color: #fff; }
+section.sc .ways .way__act a:hover svg { transform: translateX(3px); }
+section.sc .ways .way__act a.is-wa { color: #0c8a49; border-color: #bfe8d1; background: #f1fbf5; }
+section.sc .ways .way__act a.is-wa:hover { background: #1aa659; border-color: #1aa659; color: #fff; }
+.ways-sec .sc__head { margin-bottom: 0; }
+@media (max-width: 900px) { .ways { grid-template-columns: minmax(0, 1fr); gap: 16px; } section.sc .ways .way { padding: 26px 22px 22px; } }

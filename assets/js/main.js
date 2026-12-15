@@ -188,7 +188,7 @@
     });
   }
 
-  /* ---------- Demo forms: validate, then show a success state. Nothing is sent. ---------- */
+  /* ---------- Forms: validate, then send (WordPress) or show the confirmation ---------- */
   document.querySelectorAll('.demo-form').forEach(function (f) {
     var card = f.closest('.form-card');
     function check(el) {
@@ -208,8 +208,21 @@
       f.querySelectorAll('input,select,textarea').forEach(function (el) { if (!check(el)) { ok = false; if (!first) first = el; } });
       if (!ok) { first.focus(); return; }
       var pane = f.closest('.tabs__p') || card;
-      pane.querySelector('[data-name]').textContent = (f.querySelector('[name="name"]').value || (AR ? 'عزيزنا العميل' : 'there')).split(' ')[0];
-      pane.classList.add('is-done'); card.classList.add('is-done'); try { card.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } catch (x) {}
+      function done() {
+        pane.querySelector('[data-name]').textContent = (f.querySelector('[name="name"]').value || (AR ? 'عزيزنا العميل' : 'there')).split(' ')[0];
+        pane.classList.add('is-done'); card.classList.add('is-done'); try { card.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } catch (x) {}
+      }
+      if (window.FV_AJAX) {   /* WordPress: really send the message */
+        var btn = f.querySelector('[type="submit"]'); if (btn) btn.disabled = true;
+        var fd = new FormData(f); fd.set('action', 'fv_form'); fd.set('page', location.href);
+        fetch(window.FV_AJAX, { method: 'POST', body: fd, credentials: 'same-origin' })
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (btn) btn.disabled = false; if (j && j.success) done(); else fail(); })
+          .catch(function () { if (btn) btn.disabled = false; fail(); });
+        return;
+      }
+      function fail() { alert(AR ? 'تعذر إرسال الطلب. تواصل معنا عبر واتساب أو الهاتف.' : 'Sorry, we could not send your request. Please contact us on WhatsApp or by phone.'); }
+      done();
     });
     var again = (f.closest('.tabs__p') || card).querySelector('[data-again]');
     if (again) again.addEventListener('click', function () { f.reset(); (f.closest('.tabs__p') || card).classList.remove('is-done'); card.classList.remove('is-done'); });
