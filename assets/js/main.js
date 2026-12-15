@@ -212,16 +212,23 @@
         pane.querySelector('[data-name]').textContent = (f.querySelector('[name="name"]').value || (AR ? 'عزيزنا العميل' : 'there')).split(' ')[0];
         pane.classList.add('is-done'); card.classList.add('is-done'); try { card.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } catch (x) {}
       }
+      var hp = f.querySelector('[name="website"]'); if (hp && hp.value) { done(); return; }   /* spam bot: pretend success */
+      var btn = f.querySelector('[type="submit"]'), errBox = f.querySelector('.form-error');
+      if (!errBox) { errBox = document.createElement('p'); errBox.className = 'form-error'; errBox.setAttribute('role', 'alert'); f.querySelector('.form-actions').appendChild(errBox); }
+      errBox.textContent = '';
+      function fail() {
+        if (btn) btn.disabled = false;
+        errBox.textContent = AR ? 'تعذر إرسال الطلب. حاول مرة أخرى أو تواصل معنا عبر واتساب أو الهاتف.' : 'Sorry, we could not send your request. Please try again, or contact us on WhatsApp or by phone.';
+      }
       if (window.FV_AJAX) {   /* WordPress: really send the message */
-        var btn = f.querySelector('[type="submit"]'); if (btn) btn.disabled = true;
-        var fd = new FormData(f); fd.set('action', 'fv_form'); fd.set('page', location.href);
+        if (btn) btn.disabled = true;
+        var fd = new FormData(f); fd.set('action', 'fv_form'); fd.set('page', location.href); fd.set('lang', AR ? 'ar' : 'en');
         fetch(window.FV_AJAX, { method: 'POST', body: fd, credentials: 'same-origin' })
           .then(function (r) { return r.json(); })
           .then(function (j) { if (btn) btn.disabled = false; if (j && j.success) done(); else fail(); })
-          .catch(function () { if (btn) btn.disabled = false; fail(); });
+          .catch(fail);
         return;
       }
-      function fail() { alert(AR ? 'تعذر إرسال الطلب. تواصل معنا عبر واتساب أو الهاتف.' : 'Sorry, we could not send your request. Please contact us on WhatsApp or by phone.'); }
       done();
     });
     var again = (f.closest('.tabs__p') || card).querySelector('[data-again]');

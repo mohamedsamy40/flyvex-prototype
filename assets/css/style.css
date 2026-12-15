@@ -1550,3 +1550,5 @@ section.sc .sc-card:hover .sc-card__ico { background: #1660e0; color: #fff; tran
 section.sc .sc-card:hover .sc-card__req svg { transform: translateX(5px); }
 @media (hover: none) { section.sc .sc-card:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { section.sc .sc-card, section.sc .sc-card * { transition: none !important; } section.sc .sc-card:hover { transform: none; } }
+.form-error { flex-basis: 100%; margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: #fdecef; color: #b42339; font-size: .9rem; font-weight: 600; }
+.form-error:empty { display: none; }
